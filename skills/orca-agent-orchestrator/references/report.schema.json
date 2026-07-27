@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "runId", "requirementsRevision", "provider", "requestedModel", "actualModel", "role", "status", "summary", "rationale", "usage"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string" },
+    "requirementsRevision": { "type": "integer", "minimum": 1 },
+    "provider": { "enum": ["claude", "codex", "agy"] },
+    "status": { "enum": ["success", "failed", "quota-exhausted"] },
+    "rationale": {
+      "type": "object",
+      "required": ["conclusion", "evidence", "alternatives", "objections", "responses", "decision", "confidence"]
+    },
+    "workItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "objective", "dependencies"]
+      }
+    },
+    "usage": {
+      "type": "object",
+      "required": ["inputTokens", "outputTokens", "source"]
+    }
+  }
+}

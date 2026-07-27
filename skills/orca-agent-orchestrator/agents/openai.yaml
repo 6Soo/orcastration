@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orca Agent Orchestrator"
+  short_description: "Route work across Claude, AGY, and Codex"
+  default_prompt: "Use $orca-agent-orchestrator to run this task in the background with model routing and adversarial review."
