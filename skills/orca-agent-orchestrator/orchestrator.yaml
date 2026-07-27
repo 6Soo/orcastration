@@ -1,0 +1,76 @@
+﻿{
+  "schemaVersion": 1,
+  "concurrency": {
+    "implementation": 3,
+    "designAndReview": 4
+  },
+  "roles": {
+    "simple.primary": { "provider": "claude", "model": "opus", "effort": "medium" },
+    "design.primary": { "provider": "claude", "model": "opus", "effort": "high" },
+    "design.validator": { "provider": "codex", "model": "gpt-5.6-sol", "effort": "high" },
+    "design.rebuttal": { "provider": "claude", "model": "fable", "effort": "high", "fallback": "design.primary" },
+    "implementation.primary": { "provider": "agy", "model": "gemini-3.6-flash-high", "effort": "high", "fallback": "implementation.quotaFallback" },
+    "implementation.quotaFallback": { "provider": "codex", "model": "gpt-5.6-terra", "effort": "low", "fallback": "implementation.lastFallback" },
+    "implementation.lastFallback": { "provider": "codex", "model": "gpt-5.6-sol", "effort": "low" },
+    "review.claude": { "provider": "claude", "model": "opus", "effort": "high" },
+    "review.codex": { "provider": "codex", "model": "gpt-5.6-sol", "effort": "high" },
+    "supervisor.liveness": { "provider": "codex", "model": "gpt-5.6-sol", "effort": "low" },
+    "arbiter.primary": { "provider": "claude", "model": "fable", "effort": "high", "fallback": "arbiter.fallback" },
+    "arbiter.fallback": { "provider": "codex", "model": "gpt-5.6-sol", "effort": "high" }
+  },
+  "policy": {
+    "simpleMode": {
+      "enabled": true,
+      "maxPromptCharacters": 700,
+      "skipAdversarialReview": true,
+      "singleWorker": true,
+      "complexKeywords": [
+        "parallel", "architecture", "security", "migration", "production",
+        "deploy", "release", "api", "database", "refactor",
+        "멀티", "병렬", "아키텍처", "보안", "마이그레이션",
+        "배포", "릴리즈", "데이터베이스", "리팩터링"
+      ]
+    },
+    "maxImplementationReviewCycles": 3,
+    "maxStaleRestartsPerRole": 5,
+    "reapStartupGraceSeconds": 120,
+    "maxHighRiskDesignPasses": 2,
+    "workerLifecycle": {
+      "acceptanceTimeoutSeconds": 60,
+      "heartbeatTimeoutSeconds": 180,
+      "noProgressTimeoutSeconds": 5400,
+      "pollIntervalSeconds": 10
+    },
+    "livenessSupervisor": {
+      "pollIntervalSeconds": 15,
+      "snapshotTimeoutSeconds": 10,
+      "verdictTimeoutSeconds": 120,
+      "requiredConsecutiveStalls": 2,
+      "stallGraceSeconds": 30,
+      "coordinatorStateStaleSeconds": 300
+    },
+    "criticalSeverities": ["P0", "P1"],
+    "autoApprovePermissions": true,
+    "publishAfterApproval": true
+  },
+  "reporting": {
+    "compactTokens": true,
+    "includeFailed": true,
+    "includeStale": true,
+    "agyUnavailableLabel": "미제공",
+    "labels": {
+      "title": "실행 결과",
+      "status": "상태",
+      "phase": "단계",
+      "requirementsRevision": "요구사항 리비전",
+      "model": "모델",
+      "role": "담당",
+      "work": "실제 작업",
+      "result": "결과",
+      "tokens": "토큰",
+      "knownTokens": "총 확인 가능 토큰",
+      "totalTokens": "총 토큰",
+      "fallback": "폴백"
+    }
+  }
+}
